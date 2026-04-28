@@ -1,0 +1,12 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UploadController;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::post('/upload', [UploadController::class, 'process']);
+Route::patch('/upload/{id}', [UploadController::class, 'uploadChunk']);
+Route::delete('/revert', [UploadController::class, 'revert']);
